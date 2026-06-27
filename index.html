@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>🎀 عيد ميلاد بسملة</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fce4ec;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.slider-container {
+    width: 100%;
+    max-width: 500px;
+    height: 100vh;
+    max-height: 850px;
+    background: transparent;
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+}
+
+.slides {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    background: #fce4ec;
+}
+
+/* ============================================
+   الصفحة 1: الكارت الكبير
+   ============================================ */
+.slide-0 {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    padding: 20px;
+}
+.card-big {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    border-radius: 40px;
+    padding: 40px 25px;
+    box-shadow: 0 25px 60px rgba(233, 30, 99, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    transform: rotate(-1deg);
+    transition: 0.3s;
+}
+.card-big:hover {
+    transform: rotate(0deg) scale(1.01);
+}
+.card-big .card-emoji {
+    font-size: 4rem;
+    margin-bottom: 5px;
+}
+.card-big h1 {
+    color: #d81b60;
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+.card-big .sub-name {
+    color: #ad1457;
+    font-size: 2rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+    padding: 5px 25px;
+    border-radius: 50px;
+    display: inline-block;
+    margin: 10px 0;
+}
+.card-big .card-btn {
+    background: #d81b60;
+    color: white;
+    border: none;
+    padding: 18px 45px;
+    border-radius: 60px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(216, 27, 96, 0.4);
+    transition: 0.3s;
+    margin-top: 15px;
+}
+.card-big .card-btn:hover {
+    transform: scale(1.05);
+    background: #ad1457;
+}
+.card-big .card-footer {
+    margin-top: 20px;
+    font-size: 1.8rem;
+    letter-spacing: 8px;
+}
+
+/* ============================================
+   الصفحة 2: الكيكة
+   ============================================ */
+.slide-1 {
+    background: linear-gradient(135deg, #f8bbd0, #f06292);
+    padding: 20px;
+}
+.cake-wrapper {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border-radius: 50px;
+    padding: 30px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+.cake-emoji {
+    font-size: 5.5rem;
+    animation: cakeDance 1.5s infinite alternate;
+    display: inline-block;
+}
+@keyframes cakeDance {
+    0% { transform: rotate(-8deg) scale(0.95); }
+    100% { transform: rotate(8deg) scale(1.05); }
+}
+.cake-wrapper h1 {
+    color: #fff;
+    font-size: 2.8rem;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    margin-top: 5px;
+}
+.cake-wrapper .cake-name {
+    font-size: 3.2rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 8px 30px;
+    border-radius: 60px;
+    backdrop-filter: blur(5px);
+    display: inline-block;
+    margin: 8px 0;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.cake-wrapper .cake-sub {
+    font-size: 1.4rem;
+    color: #fff;
+    opacity: 0.95;
+    font-weight: bold;
+}
+.cake-candles {
+    font-size: 2.5rem;
+    letter-spacing: 15px;
+    margin-top: 10px;
+    animation: sparkle 1.2s infinite alternate;
+}
+@keyframes sparkle {
+    0% { opacity: 0.6; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* باقي الصفحات */
+.heart-deco {
+    font-size: 3rem;
+    letter-spacing: 10px;
+    margin-top: 15px;
+    animation: float 2s infinite;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* صفحة 3: الهدية */
+.slide-2 { background: linear-gradient(135deg, #f06292, #ec407a); }
+.gift-wrapper {
+    width: 100%;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    position: relative;
+    margin: 15px 0;
+    border: 3px dashed #fff;
+}
+.running-gift {
+    font-size: 4.5rem;
+    position: absolute;
+    cursor: pointer;
+    transition: 0.2s;
+    animation: giftBounce 0.8s infinite alternate;
+}
+@keyframes giftBounce {
+    0% { transform: scale(0.9) rotate(-5deg); }
+    100% { transform: scale(1.1) rotate(5deg); }
+}
+.running-gift.caught {
+    animation: caughtAnim 0.5s forwards;
+}
+@keyframes caughtAnim {
+    0% { transform: scale(1.5); }
+    50% { transform: scale(0.8) rotate(20deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+.gift-hint { font-size: 1rem; color: #fff; margin-bottom: 5px; opacity: 0.9; }
+
+/* صفحة 4: القائمة */
+.slide-3 { background: linear-gradient(135deg, #ec407a, #e91e63); }
+.love-list {
+    list-style: none;
+    padding: 0;
+    text-align: right;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 15px 25px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    max-height: 380px;
+    overflow-y: auto;
+    width: 100%;
+}
+.love-list li {
+    font-size: 1.2rem;
+    color: #fff;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+}
+.love-list li:last-child { border-bottom: none; }
+.slide-3 h2 { color: #fff; }
+
+/* ============================================
+   صفحات الصور
+   ============================================ */
+.slide-image { padding: 0; background: #000; }
+.image-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.image-wrapper img {
+    width: 100%;
+    height: 72%;
+    object-fit: cover;
+    animation: imageGlow 0.8s ease;
+}
+@keyframes imageGlow {
+    0% { filter: brightness(0.3) blur(3px); transform: scale(0.95); }
+    50% { filter: brightness(1.2) blur(0px); transform: scale(1.02); }
+    100% { filter: brightness(1) blur(0px); transform: scale(1); }
+}
+.caption-area {
+    height: 28%;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.caption-area textarea {
+    width: 100%;
+    height: 75%;
+    background: #fff0f5;
+    border: 2px solid #e91e63;
+    border-radius: 20px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    resize: none;
+    font-family: Arial;
+    color: #333;
+    line-height: 1.6;
+    border: 2px solid #e91e63;
+    transition: 0.3s;
+}
+.caption-area textarea:focus {
+    outline: none;
+    border-color: #ad1457;
+    box-shadow: 0 0 15px rgba(233, 30, 99, 0.2);
+}
+.caption-area textarea.typing {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.15);
+}
+.click-hint {
+    position: absolute;
+    bottom: 8px;
+    right: 15px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.7rem;
+    background: rgba(0,0,0,0.3);
+    padding: 3px 12px;
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+/* ============================================
+   الصفحة الأخيرة: رسالتك 💌
+   ============================================ */
+.slide-final {
+    background: linear-gradient(135deg, #e91e63, #c2185b);
+    padding: 20px;
+}
+.slide-final h2 {
+    color: #fff;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+.final-message-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 20px 18px;
+    border-radius: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    margin: 10px 0 15px;
+    max-height: 380px;
+    overflow-y: auto;
+    width: 100%;
+    text-align: right;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.3) transparent;
+}
+.final-message-box::-webkit-scrollbar {
+    width: 4px;
+}
+.final-message-box::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+.final-message-box p {
+    color: #fff;
+    font-size: 1.05rem;
+    line-height: 2;
+    font-weight: 400;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.final-message-box p .highlight {
+    color: #ffd700;
+    font-weight: bold;
+}
+.slide-final button {
+    background: white;
+    color: #c2185b;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 60px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+.slide-final button:hover {
+    transform: scale(1.05);
+    background: #f8f8f8;
+}
+
+/* بالونات */
+.balloon {
+    position: fixed;
+    font-size: 2.5rem;
+    pointer-events: none;
+    z-index: 9999;
+    animation: fallBalloon linear forwards;
+}
+@keyframes fallBalloon {
+    0% { transform: translateY(-100px) rotate(0deg) scale(0.3); opacity: 1; }
+    100% { transform: translateY(calc(100vh + 200px)) rotate(720deg) scale(1.2); opacity: 0.3; }
+}
+.confetti-piece {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+    0% { transform: translateY(-50px) rotate(0deg) scale(0.5); opacity: 1; }
+    100% { transform: translateY(calc(100vh + 100px)) rotate(1080deg) scale(1); opacity: 0; }
+}
+.star-bg {
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+    font-size: 1.2rem;
+    opacity: 0.12;
+    animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle {
+    0% { opacity: 0.05; transform: scale(0.8); }
+    100% { opacity: 0.2; transform: scale(1.2); }
+}
+.floating-heart-bg {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.2;
+    animation: floatHeartBg 6s infinite linear;
+    pointer-events: none;
+    z-index: 0;
+}
+@keyframes floatHeartBg {
+    0% { transform: translateY(100px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.25; }
+    90% { opacity: 0.25; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* ===== تخصيص رسالة الهدية ===== */
+.custom-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    animation: popupFade 0.3s ease;
+}
+@keyframes popupFade {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+.custom-popup .popup-box {
+    background: white;
+    border-radius: 40px;
+    padding: 40px 35px;
+    max-width: 380px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    border: 3px solid #e91e63;
+}
+.custom-popup .popup-box .popup-emoji {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+.custom-popup .popup-box h2 {
+    color: #d81b60;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+.custom-popup .popup-box p {
+    color: #555;
+    font-size: 1.2rem;
+    margin: 10px 0 20px;
+}
+.custom-popup .popup-box .popup-btn {
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 60px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(233, 30, 99, 0.3);
+}
+.custom-popup .popup-box .popup-btn:hover {
+    transform: scale(1.05);
+    background: #c2185b;
+}
+
+@media (max-width: 550px) {
+    .slider-container { border-radius: 0; max-height: 100vh; }
+    .card-big h1 { font-size: 2rem; }
+    .card-big .sub-name { font-size: 1.6rem; }
+    .cake-wrapper h1 { font-size: 2.2rem; }
+    .cake-wrapper .cake-name { font-size: 2.5rem; }
+    .image-wrapper img { height: 68%; }
+    .caption-area { height: 32%; }
+    .caption-area textarea { font-size: 0.8rem; }
+    .final-message-box { max-height: 280px; }
+    .final-message-box p { font-size: 0.95rem; }
+    .slide-final h2 { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- نجوم الخلفية -->
+<div id="starsContainer"></div>
+
+<div class="slider-container">
+    <div class="slides" id="slidesContainer">
+
+        <!-- الصفحة 1: الكارت -->
+        <section class="slide slide-0">
+            <div class="card-big">
+                <div class="card-emoji">🎉</div>
+                <h1>عيد ميلاد سعيد</h1>
+                <div class="sub-name">💖 بسملة 💖</div>
+                <button class="card-btn" onclick="goToSlide(1)">👇 اضغطي هنا</button>
+                <div class="card-footer">🎀 ✨ 💕</div>
+            </div>
+        </section>
+
+        <!-- الصفحة 2: الكيكة -->
+        <section class="slide slide-1" id="cakeSlide">
+            <div class="floating-hearts-bg" id="floatingHeartsContainer"></div>
+            <div class="cake-wrapper">
+                <div class="cake-emoji">🍰</div>
+                <div class="cake-candles">🕯️✨🕯️</div>
+                <h1>🎂 Happy Birthday</h1>
+                <div class="cake-name">بسملة 🎀</div>
+                <p class="cake-sub">كل سنة وانتي طيبة يا قمر</p>
+                <div class="heart-deco" style="color:#fff;">💖 💕 💗 💖 💕</div>
+            </div>
+        </section>
+
+        <!-- الصفحة 3: الهدية -->
+        <section class="slide slide-2">
+            <div style="width:100%;">
+                <h2 style="color:#fff;">🎁 الحقى الهدية!</h2>
+                <p class="gift-hint">اضغطي عليها قبل ما تهرب 🏃‍♀️</p>
+                <div class="gift-wrapper">
+                    <div class="running-gift" id="runningGift" onclick="catchGift()">🎁</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الصفحة 4: القائمة -->
+        <section class="slide slide-3">
+            <div style="width:100%;">
+                <h2>💖 حاجات بحبها فيكي</h2>
+                <ul class="love-list">
+                    <li>❤️ ضحكتك الجميلة</li>
+                    <li>🌸 قلبك الطيب</li>
+                    <li>⭐ ذوقك الرفيع</li>
+                    <li>🌹 ابتسامتك الدافية</li>
+                    <li>💫 روحك المرحة</li>
+                    <li>🎀 أناقتك الدائمة</li>
+                    <li>🌟 كرمك اللا محدود</li>
+                    <li>💕 صبرك الجميل</li>
+                    <li>✨ تفاؤلك الدائم</li>
+                    <li>🌺 حبك للناس</li>
+                </ul>
+                <button onclick="goToSlide(4)" style="background:#fff; color:#e91e63;">📸 شوفي الصور ➜</button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+        الصفحة الأخيرة: رسالتك 💌
+        ========================================== -->
+        <section class="slide slide-final" id="slideFinal">
+            <div style="width:100%;">
+                <h2>💌 رسالة أخيرة</h2>
+                <div class="final-message-box" id="finalMessageBox">
+                    <p id="finalMessageText">
+                        🌸✨
+
+النهاردة من ١٨ سنة اتولدت بسملة حبيبتى 💕
+
+فاكرة اول يوم شفتك فيه فى ١ث، ولما كنا بنحضر سوا كل الدروس تقريبًا، وقعدتنا ف المظلوم، وامتحانات مس سما، وأيام مستر رامى، ونظام النقاط اللى كان جابلنا صرع كل شهر دا.
+
+ولما خرجنا احنا والجروب ف رمضان، وعبينا الكرش بنجاح ب ١٢٠٠ يوجع قلب مبذرين والله 😂
+
+طب فاكرة امتحانات ٢ث و ٢ث ف العموم، وقعدتنا لحد ٨ بالليل برا، و ٣ث للأسف مشفماش بعض كتير، بس لسا موجودين سوا، ولحد أخر العمر يارب 💖
+
+✨ كل سنة وأنتِ طيبة.
+🎀 يا أجمل هدية فى حياتى.
+❤️ بحبك أوى يا بسملة 💕
+                    </p>
+                </div>
+                <button onclick="resetAll()">🔄 ابدأ من جديد</button>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // 🌟 نجوم الخلفية
+    // ============================================================
+    function createStars() {
+        const container = document.getElementById('starsContainer');
+        const emojis = ['✦', '✧', '⭐', '✨', '💫'];
+        for (let i = 0; i < 25; i++) {
+            const star = document.createElement('div');
+            star.className = 'star-bg';
+            star.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = (Math.random() * 4) + 's';
+            star.style.fontSize = (0.8 + Math.random() * 1.5) + 'rem';
+            container.appendChild(star);
+        }
+    }
+    createStars();
+
+    // ============================================================
+    // 💖 قلوب طايرة في صفحة الكيكة
+    // ============================================================
+    function createFloatingHearts() {
+        const container = document.getElementById('floatingHeartsContainer');
+        if (!container) return;
+        const hearts = ['💖', '💕', '💗', '❤️', '🌸', '✨'];
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart-bg';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = (Math.random() * 90 + 5) + '%';
+            heart.style.animationDuration = (4 + Math.random() * 6) + 's';
+            heart.style.animationDelay = (Math.random() * 5) + 's';
+            heart.style.fontSize = (1 + Math.random() * 2) + 'rem';
+            container.appendChild(heart);
+        }
+    }
+
+    // ============================================================
+    // 🔊 صوت "توت توت" عند التبديل
+    // ============================================================
+    function playTootSound() {
+        try {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = 'sine';
+            osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + 0.12);
+        } catch (e) {}
+    }
+
+    // ============================================================
+    // 🍰🎵 صوت فرحة الكيكة
+    // ============================================================
+    function playCakeSound() {
+        try {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const notes = [523.25, 523.25, 587.33, 523.25, 659.25, 587.33];
+            const durations = [0.2, 0.2, 0.2, 0.2, 0.2, 0.35];
+            notes.forEach((freq, index) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime + index * 0.18);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + index * 0.18 + durations[index]);
+                osc.start(audioCtx.currentTime + index * 0.18);
+                osc.stop(audioCtx.currentTime + index * 0.18 + durations[index]);
+            });
+            const osc2 = audioCtx.createOscillator();
+            const gain2 = audioCtx.createGain();
+            osc2.connect(gain2);
+            gain2.connect(audioCtx.destination);
+            osc2.type = 'triangle';
+            osc2.frequency.value = 1046.50;
+            gain2.gain.setValueAtTime(0.05, audioCtx.currentTime + 1.0);
+            gain2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
+            osc2.start(audioCtx.currentTime + 1.0);
+            osc2.stop(audioCtx.currentTime + 1.5);
+        } catch (e) {}
+    }
+
+    // ============================================================
+    // 🖊️ تأثير الكتابة التلقائي (Typewriter)
+    // ============================================================
+    function startTypewriter(slideIndex) {
+        const imageNumber = slideIndex - 3;
+        const slideElement = document.getElementById(`slideImage${imageNumber}`);
+        if (!slideElement) return;
+
+        const textarea = slideElement.querySelector('textarea');
+        if (!textarea) return;
+
+        if (textarea.dataset.typed === 'true') return;
+
+        const fullText = textarea.dataset.fulltext || '';
+        if (fullText.length === 0) {
+            textarea.dataset.typed = 'true';
+            return;
+        }
+
+        textarea.dataset.typed = 'true';
+        textarea.value = '';
+        textarea.classList.add('typing');
+
+        let index = 0;
+        const speed = 40;
+
+        const interval = setInterval(() => {
+            if (index < fullText.length) {
+                textarea.value += fullText[index];
+                index++;
+                textarea.scrollTop = textarea.scrollHeight;
+            } else {
+                clearInterval(interval);
+                textarea.classList.remove('typing');
+                textarea.dataset.typed = 'true';
+            }
+        }, speed);
+    }
+
+    // ============================================================
+    // متغيرات التحكم
+    // ============================================================
+    let currentSlide = 0;
+    const container = document.getElementById('slidesContainer');
+    let giftInterval = null;
+    let isGiftCaught = false;
+    let autoSlideTimer = null;
+    let cakeSoundPlayed = false;
+    const totalSlides = 18; 
+
+    function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        
+        if (index !== currentSlide) {
+            playTootSound();
+        }
+        
+        currentSlide = index;
+        container.style.transform = `translateX(-${currentSlide * 100}%)`;
+        
+        if (currentSlide === 2) {
+            startGiftGame();
+        } else {
+            stopGiftGame();
+        }
+        
+        if (currentSlide === 1) {
+            clearTimeout(autoSlideTimer);
+            if (document.getElementById('floatingHeartsContainer').children.length === 0) {
+                createFloatingHearts();
+            }
+            if (!cakeSoundPlayed) {
+                cakeSoundPlayed = true;
+                playCakeSound();
+            }
+            autoSlideTimer = setTimeout(() => {
+                if (currentSlide === 1) {
+                    goToSlide(2);
+                }
+            }, 4000);
+        } else {
+            clearTimeout(autoSlideTimer);
+        }
+
+        if (currentSlide >= 4 && currentSlide <= 16) {
+            setTimeout(() => {
+                startTypewriter(currentSlide);
+            }, 300);
+        }
+    }
+
+    // ============================================================
+    // 📝 كلام البسبوسة (13 جملة)
+    // ============================================================
+    const captions = [
+        "هو هو البسبس يعم أحلى واحدة عامة دايما جميلة ربنا يحميكى💕.",
+        "مراجعة الأحياء وعمايلها يعم ارتاحنا منها بس الضعبول يتصل عامة ف النتيجة👎🏿.",
+        "فاكرة الورد والرسالة اللى جبتهملى ف يوم ميلادى يوم امتحان الزينى حسبي الله ولا تزعل نفسك يعم راحت الفيزيا🥳.",
+        "احلى عروسة يعم ايش ذا الجمال أذوب أنا 😍.",
+        "الشياكة طبعا مفيش كلام🤨.",
+        "مفيش كلام يوصف كلام البسبس ارتقوا يا بشر شوية😏.",
+        "هربانة من متحف اى الحلاوة دى يولاد✨.",
+        "😍😍😍😍😍😍😍😍😍😍.",
+        "يعم والله تحفة موت مش قادر اشوف غيرك☹️.",
+        "هيا هيا العروسة يعم بس اى الضحكة القمر دى؟🎀.",
+        "الكشخة ١٠/٨٠ يعم قلتلك هربانة من بينتريست مصدقتنيش💌.",
+        "قلتيلى مين كان منسقلك الاوتفيت دا يبت عسل يولاد✋🏿.",
+        "🎉 عقبال مليون سنة يا أجمل بسبوسة في الدنيا 💖"
+    ];
+
+    // توليد الصور
+    function generateImageSlides() {
+        const finalSlide = document.getElementById('slideFinal');
+        for (let i = 1; i <= 13; i++) {
+            const slide = document.createElement('section');
+            slide.className = 'slide slide-image';
+            slide.id = `slideImage${i}`;
+            slide.style.position = 'relative';
+            slide.addEventListener('click', function(e) {
+                if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON') {
+                    return;
+                }
+                if (currentSlide < 16) goToSlide(currentSlide + 1);
+                else goToSlide(17);
+            });
+
+            const captionText = captions[i-1] || "✨ كلامك الجميل هنا";
+
+            slide.innerHTML = `
+                <div class="image-wrapper">
+                    <img src="images/B${i}.jpeg" alt="صورة ${i}" onerror="this.src='https://via.placeholder.com/500/FF69B4/FFFFFF?text=📸+صورة+${i}'">
+                    <div class="caption-area">
+                        <textarea 
+                            placeholder="✨ الكلام هيظهر هنا لوحده..." 
+                            data-fulltext="${captionText}"
+                        ></textarea>
+                    </div>
+                    <div class="click-hint">👆 اضغطي في أي حتة عشان تنتقلي</div>
+                </div>
+            `;
+            container.insertBefore(slide, finalSlide);
+        }
+    }
+
+    // ============================================================
+    // 🎈🎊 البالونات والكونفيتي
+    // ============================================================
+    function launchBalloons() {
+        const emojis = ['🎈', '🎉', '✨', '⭐', '🌸', '💖', '🎊', '💕', '🌟'];
+        const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6baa', '#a66bff'];
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const el = document.createElement('div');
+                el.className = 'balloon';
+                const isBalloon = Math.random() > 0.3;
+                el.textContent = isBalloon ? '🎈' : emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (2 + Math.random() * 2.5) + 'rem';
+                if (isBalloon) {
+                    el.style.filter = `drop-shadow(0 0 5px ${colors[Math.floor(Math.random() * colors.length)]})`;
+                }
+                el.style.animationDuration = (3 + Math.random() * 4) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 7000);
+            }, i * 70);
+        }
+        const confettiColors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6baa', '#a66bff', '#ff9a9e', '#fecfef'];
+        for (let i = 0; i < 60; i++) {
+            setTimeout(() => {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                el.style.left = Math.random() * 100 + '%';
+                el.style.width = (6 + Math.random() * 10) + 'px';
+                el.style.height = (6 + Math.random() * 10) + 'px';
+                el.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                el.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 6000);
+            }, i * 50);
+        }
+    }
+
+    function playHappySound() {
+        try {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50];
+            const durations = [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.2, 0.3];
+            notes.forEach((freq, index) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime + index * 0.12);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + index * 0.12 + durations[index]);
+                osc.start(audioCtx.currentTime + index * 0.12);
+                osc.stop(audioCtx.currentTime + index * 0.12 + durations[index]);
+            });
+            const osc2 = audioCtx.createOscillator();
+            const gain2 = audioCtx.createGain();
+            osc2.connect(gain2);
+            gain2.connect(audioCtx.destination);
+            osc2.type = 'triangle';
+            osc2.frequency.value = 1046.50;
+            gain2.gain.setValueAtTime(0.06, audioCtx.currentTime + 0.3);
+            gain2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+            osc2.start(audioCtx.currentTime + 0.3);
+            osc2.stop(audioCtx.currentTime + 1.2);
+        } catch (e) {}
+    }
+
+    // ============================================================
+    // 🎁 عرض رسالة مخصصة
+    // ============================================================
+    function showCustomPopup() {
+        const oldPopup = document.querySelector('.custom-popup');
+        if (oldPopup) oldPopup.remove();
+
+        const popup = document.createElement('div');
+        popup.className = 'custom-popup';
+        popup.innerHTML = `
+            <div class="popup-box">
+                <div class="popup-emoji">🎉</div>
+                <h2>شطورة يا بسبوسة! 🎀</h2>
+                <p>من Yara ❤️<br>ربنا يخليكي ليا يا أجمل بنوتة 💖</p>
+                <button class="popup-btn" onclick="this.closest('.custom-popup').remove()">😊 تمام</button>
+            </div>
+        `;
+        document.body.appendChild(popup);
+    }
+
+    // ============================================================
+    // 🎁 مسك الهدية
+    // ============================================================
+    function catchGift() {
+        if (isGiftCaught) return;
+        isGiftCaught = true;
+        const gift = document.getElementById('runningGift');
+        gift.classList.add('caught');
+        stopGiftGame();
+        
+        launchBalloons();
+        playHappySound();
+        showCustomPopup();
+        
+        setTimeout(() => { goToSlide(3); }, 2000);
+    }
+
+    // ============================================================
+    // لعبة الهدية (أبطأ)
+    // ============================================================
+    function startGiftGame() {
+        const gift = document.getElementById('runningGift');
+        if (!gift) return;
+        isGiftCaught = false;
+        gift.classList.remove('caught');
+        gift.style.display = 'block';
+        if (giftInterval) clearInterval(giftInterval);
+        giftInterval = setInterval(() => {
+            if (isGiftCaught) return;
+            const wrapper = gift.parentElement;
+            if (!wrapper) return;
+            const w = wrapper.clientWidth - 70;
+            const h = wrapper.clientHeight - 70;
+            gift.style.left = Math.random() * w + 'px';
+            gift.style.top = Math.random() * h + 'px';
+        }, 1000); 
+    }
+
+    function stopGiftGame() {
+        if (giftInterval) { clearInterval(giftInterval); giftInterval = null; }
+    }
+
+    // ============================================================
+    // إعادة التشغيل
+    // ============================================================
+    function resetAll() {
+        clearTimeout(autoSlideTimer);
+        stopGiftGame();
+        cakeSoundPlayed = false;
+        goToSlide(0);
+        document.querySelectorAll('.balloon, .confetti-piece, .custom-popup').forEach(el => el.remove());
+        const heartsContainer = document.getElementById('floatingHeartsContainer');
+        if (heartsContainer) heartsContainer.innerHTML = '';
+    }
+
+    // ============================================================
+    // تشغيل عند التحميل
+    // ============================================================
+    window.onload = function() {
+        generateImageSlides();
+        createFloatingHearts();
+    };
+</script>
+
+</body>
+</html>
